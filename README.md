@@ -2,7 +2,7 @@
 
 Personal portfolio for **Sohail Mulla** — Next.js (App Router), TypeScript, and a real three.js scene in the hero.
 
-Live: https://sohailmulla.vercel.app/
+Live: https://sohailmulla-portfolio.vercel.app/
 
 ## Stack
 
