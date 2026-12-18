@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import HeroScene from "@/components/HeroScene";import HeroScene from "@/components/HeroScene";
+import HeroScene from "@/components/HeroScene";
 import { Parallax, Reveal } from "@/components/Motion";
 import {
   education,
