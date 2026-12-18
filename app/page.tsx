@@ -1,6 +1,5 @@
 import type { CSSProperties } from "react";
-import AvatarMark from "@/components/AvatarMark";
-import HeroScene from "@/components/HeroScene";
+import HeroScene from "@/components/HeroScene";import HeroScene from "@/components/HeroScene";
 import { Parallax, Reveal } from "@/components/Motion";
 import {
   education,
@@ -271,7 +270,7 @@ export default function Page() {
 
         <div className="about__grid">
           <Reveal className="about__portrait">
-            <AvatarMark />
+            <img src="/avatar.jpg" alt="Sohail Mulla" width={800} height={1000} />
             <span className="about__badge">B.E. CSE · 2027</span>
           </Reveal>
 
