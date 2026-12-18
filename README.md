@@ -1,33 +1,44 @@
 # sohailmulla/portfolio
 
-Personal portfolio site for Sohail Mulla. Static HTML, CSS and JavaScript — no framework, no build step, no dependencies.
+Personal portfolio for **Sohail Mulla** — Next.js (App Router), TypeScript, and a real three.js scene in the hero.
+
+## Stack
+
+- **Next.js 15** App Router, statically prerendered
+- **TypeScript** throughout, no `any` in app code
+- **three.js** — the hero lattice is real WebGL geometry with its own render loop, not CSS parallax
+- Hand-written CSS: layered parallax, scroll reveals, oversized display type
 
 ## Run it
 
-Open `index.html` directly, or serve the folder:
-
 ```bash
-python3 -m http.server 8000
-# http://localhost:8000
+npm install
+npm run dev        # http://localhost:3000
 ```
 
-## What is in here
+```bash
+npm run build && npm start
+```
 
-| File | Purpose |
+## Where things live
+
+| Path | What |
 | --- | --- |
-| `index.html` | All content: hero, selected work, games, about, experience, education, contact |
-| `styles.css` | Design system, layout, responsive breakpoints, reduced-motion fallbacks |
-| `main.js` | Layered parallax, scroll reveals, nav state, scroll progress |
-| `avatar.jpg` | Portrait |
-| `sohail-mulla-cv.pdf` | R&eacute;sum&eacute; linked from the hero |
+| `app/page.tsx` | The page: hero, work, games, about, experience, contact |
+| `app/layout.tsx` | Fonts (Anton, Instrument Serif, JetBrains Mono, Inter), metadata |
+| `app/globals.css` | All styling, including the responsive rules |
+| `components/HeroScene.tsx` | three.js scene: icosahedron lattice, orbit rings, dust |
+| `components/Motion.tsx` | `Parallax` and `Reveal` scroll primitives |
+| `components/SiteNav.tsx` | Fixed nav + scroll progress bar |
+| `lib/content.ts` | Every fact on the page, taken from the CV |
+| `public/` | Avatar and the CV PDF |
 
-## Design notes
+## Performance and motion
 
-- **Parallax**: decorative layers carry a `data-speed` attribute. `main.js` writes a single `--py` custom property per frame; each layer composes that with its own transform in CSS, so tilts and centring survive.
-- **Type**: Anton for display, Instrument Serif italic for accents, JetBrains Mono for labels, Inter for body.
-- **Motion**: everything is `transform`/`opacity` only. `prefers-reduced-motion` turns parallax, reveals and the ticker off.
-- **Responsive**: single-column below 900px, tighter type scale below 640px. No horizontal overflow down to 320px.
+- The scene pauses when it scrolls out of view or the tab is hidden, caps device pixel ratio at 1.75, and drops its dust count on narrow screens.
+- `Parallax` writes a single `--py` custom property on scroll; each layer composes its own transform, so nothing forces layout.
+- `prefers-reduced-motion` turns off the parallax, reveals, ticker and the scene's animation loop.
 
-## Content source
+## Contact
 
-Every fact on the page comes from the CV in `assets/`, plus the public GitHub repositories linked from each project card. No invented metrics.
+sohailmulla901@gmail.com · [github.com/SohailMulla](https://github.com/SohailMulla)
