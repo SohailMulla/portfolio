@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import AvatarMark from "@/components/AvatarMark";
 import HeroScene from "@/components/HeroScene";
 import { Parallax, Reveal } from "@/components/Motion";
 import {
@@ -217,7 +218,8 @@ export default function Page() {
           </h2>
         </Reveal>
         <Reveal as="p" className="games__lede">
-          Three things I built for the fun of it. Two of them you can play right now, in the tab.
+          Two games I built with Instinct, the AI agent I work with. I set the brief, directed the builds and
+          playtested every round. Both play right here in the tab.
         </Reveal>
 
         <div className="gamegrid">
@@ -238,6 +240,7 @@ export default function Page() {
               </div>
               <h3 className="game__title">{game.title}</h3>
               <p className="game__desc">{game.desc}</p>
+              <p className="game__credit">{game.credit}</p>
               <ul className="tags tags--game">
                 {game.tags.map((tag) => (
                   <li key={tag}>{tag}</li>
@@ -268,7 +271,7 @@ export default function Page() {
 
         <div className="about__grid">
           <Reveal className="about__portrait">
-            <img src="/avatar.jpg" alt="Sohail Mulla" width={800} height={1000} />
+            <AvatarMark />
             <span className="about__badge">B.E. CSE · 2027</span>
           </Reveal>
 

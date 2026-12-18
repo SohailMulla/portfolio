@@ -18,7 +18,7 @@ export const profile = {
   githubLabel: "github.com/SohailMulla",
   linkedin: "https://www.linkedin.com/in/sohail-mulla-013733239",
   linkedinLabel: "linkedin.com/in/sohail-mulla",
-  lede: "Computer Science & Engineering student (B.E., IoT, Cybersecurity & Blockchain, expected 2027). I build full-stack web apps, IoT systems and the occasional browser game.",
+  lede: "Computer Science & Engineering student (B.E., IoT, Cybersecurity & Blockchain, expected 2027). I build full-stack web apps and IoT systems, and direct the browser games I build with Instinct, my AI agent.",
   cv: "/sohail-mulla-cv.pdf",
   repo: "https://github.com/SohailMulla/portfolio",
 };
@@ -122,6 +122,7 @@ export type Game = {
   kind: string;
   title: string;
   desc: string;
+  credit: string;
   tags: string[];
   repo: string;
   play?: string;
@@ -132,6 +133,7 @@ export const games: Game[] = [
     kind: "3D FPS",
     title: "Gully Strike",
     desc: "Browser 3D first-person shooter: five weapons, two maps, bots. Built for touch, plays on a phone held sideways.",
+    credit: "Built with Instinct · directed by me",
     tags: ["JavaScript", "3D", "Mobile"],
     repo: "https://github.com/SohailMulla/gully-strike",
     play: "https://sohailmulla.github.io/gully-strike/",
@@ -140,23 +142,17 @@ export const games: Game[] = [
     kind: "Racing",
     title: "Apex Racer",
     desc: "Apex GP, a top-down arcade racer for the browser. Tight corners, arcade handling, built with Next.js and React.",
+    credit: "Built with Instinct · directed by me",
     tags: ["Next.js", "React", "TypeScript"],
     repo: "https://github.com/SohailMulla/apex-racer",
     play: "https://sohailmulla.github.io/apex-racer/",
-  },
-  {
-    kind: "Sim",
-    title: "SS Mobile",
-    desc: "A one-day phone shop sim set in Ulhasnagar. Read the customer, not the profit counter.",
-    tags: ["JavaScript", "Game", "Sim"],
-    repo: "https://github.com/SohailMulla/ss-mobile",
   },
 ];
 
 export const facts = [
   { value: "2027", label: "B.E. expected" },
   { value: "5", label: "Web & IoT builds" },
-  { value: "3", label: "Browser games" },
+  { value: "2", label: "Browser games" },
   { value: "5", label: "Languages spoken" },
 ];
 

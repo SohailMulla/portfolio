@@ -2,6 +2,8 @@
 
 Personal portfolio for **Sohail Mulla** — Next.js (App Router), TypeScript, and a real three.js scene in the hero.
 
+Live: https://sohailmulla.vercel.app/
+
 ## Stack
 
 - **Next.js 15** App Router, statically prerendered
@@ -28,10 +30,11 @@ npm run build && npm start
 | `app/layout.tsx` | Fonts (Anton, Instrument Serif, JetBrains Mono, Inter), metadata |
 | `app/globals.css` | All styling, including the responsive rules |
 | `components/HeroScene.tsx` | three.js scene: icosahedron lattice, orbit rings, dust |
+| `components/AvatarMark.tsx` | Generated SM monogram avatar, inline SVG in the hero's gold wireframe style |
 | `components/Motion.tsx` | `Parallax` and `Reveal` scroll primitives |
 | `components/SiteNav.tsx` | Fixed nav + scroll progress bar |
 | `lib/content.ts` | Every fact on the page, taken from the CV |
-| `public/` | Avatar and the CV PDF |
+| `public/` | The CV PDF |
 
 ## Performance and motion
 

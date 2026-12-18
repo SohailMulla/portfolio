@@ -491,8 +491,8 @@ section[id]{ scroll-margin-top:5rem; }
 }
 
 .gamegrid{
- max-width:var(--maxw); margin:0 auto;
- display:grid; grid-template-columns:repeat(3,minmax(0,1fr));
+ max-width:min(var(--maxw),68rem); margin:0 auto;
+ display:grid; grid-template-columns:repeat(2,minmax(0,1fr));
  gap:clamp(.9rem,1.8vw,1.4rem);
 }
 
@@ -532,7 +532,12 @@ section[id]{ scroll-margin-top:5rem; }
  text-transform:uppercase; margin:1.2rem 0 .7rem;
  position:relative;
 }
-.game__desc{ color:var(--ink-dim); font-size:.9rem; margin:0 0 1rem; position:relative; }
+.game__desc{ color:var(--ink-dim); font-size:.9rem; margin:0 0 .8rem; position:relative; }
+.game__credit{
+ position:relative;
+ font-family:var(--mono); font-size:.58rem; letter-spacing:.12em; text-transform:uppercase;
+ color:rgba(185,174,255,.78); margin:0 0 1.1rem;
+}
 .tags--game{ margin-top:auto; }
 .tags--game li{ border-color:rgba(185,174,255,.22); }
 
@@ -558,13 +563,13 @@ section[id]{ scroll-margin-top:5rem; }
 }
 
 .about__portrait{ position:relative; }
-.about__portrait img{
- width:100%; height:auto; aspect-ratio:4/5; object-fit:cover; object-position:50% 22%;
- filter:grayscale(1) contrast(1.08) brightness(.92);
+.about__portrait svg{
+ width:100%; height:auto; aspect-ratio:4/5; display:block;
  border:1px solid var(--line);
- transition:filter .6s ease;
 }
-.about__portrait:hover img{ filter:grayscale(0) contrast(1.02) brightness(1); }
+.about__markText{
+ font-family:var(--display); font-size:250px; letter-spacing:-6px;
+}
 .about__portrait::after{
  content:""; position:absolute; inset:0;
  background:linear-gradient(180deg,transparent 55%,rgba(7,8,10,.85));
@@ -781,7 +786,7 @@ section[id]{ scroll-margin-top:5rem; }
 
  .about__grid{ grid-template-columns:1fr; }
  .about__portrait{ max-width:19rem; }
- .about__portrait img{ aspect-ratio:1/1; object-position:50% 18%; }
+ .about__portrait svg{ aspect-ratio:1/1; }
 
  .games__lede{ margin-top:.9rem; }
  .gamegrid{ grid-template-columns:1fr; }
