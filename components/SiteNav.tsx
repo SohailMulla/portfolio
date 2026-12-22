@@ -6,8 +6,9 @@ import { profile } from "@/lib/content";
 const links = [
   { n: "01", label: "Work", href: "#work" },
   { n: "02", label: "Games", href: "#games" },
-  { n: "03", label: "About", href: "#about" },
-  { n: "04", label: "Contact", href: "#contact" },
+  { n: "03", label: "GitHub", href: "#github" },
+  { n: "04", label: "About", href: "#about" },
+  { n: "05", label: "Contact", href: "#contact" },
 ];
 
 export default function SiteNav() {
