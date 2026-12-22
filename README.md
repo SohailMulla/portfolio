@@ -26,15 +26,27 @@ npm run build && npm start
 
 | Path | What |
 | --- | --- |
-| `app/page.tsx` | The page: hero, work, games, about, experience, contact |
+| `app/page.tsx` | The page: hero, work, games, live GitHub, about, experience, contact |
 | `app/layout.tsx` | Fonts (Anton, Instrument Serif, JetBrains Mono, Inter), metadata |
 | `app/globals.css` | All styling, including the responsive rules |
 | `components/HeroScene.tsx` | three.js scene: icosahedron lattice, orbit rings, dust |
 | `components/AvatarMark.tsx` | Generated SM monogram avatar, inline SVG in the hero's gold wireframe style |
+| `components/GitHubLive.tsx` | The "Live from GitHub" section: contribution grid, streaks, repos, languages |
+| `lib/github.ts` | Server-only GitHub fetches and the calendar parsing that feeds that section |
 | `components/Motion.tsx` | `Parallax` and `Reveal` scroll primitives |
 | `components/SiteNav.tsx` | Fixed nav + scroll progress bar |
 | `lib/content.ts` | Every fact on the page, taken from the CV |
 | `public/` | The CV PDF |
+
+## The live GitHub section
+
+`#github` shows the contribution calendar, current and longest streak, the latest public repositories, total stars and a language breakdown. Nothing there is hardcoded: it comes from GitHub at build time and then refreshes on its own.
+
+- **Revalidation.** `app/page.tsx` sets `revalidate = 3600`, and every GitHub request is cached with `next: { revalidate: 10800 }`, so the section refetches every three hours without a rebuild or a deploy.
+- **No token in the browser.** All fetching happens in `lib/github.ts`, which only the server component imports. Nothing GitHub-related is sent to the client.
+- **Contribution calendar.** GitHub's REST API has no contribution calendar. The section reads GitHub's public contribution fragment and parses it into the site's own grid, falling back to a public JSON mirror of the same calendar if that fragment fails.
+- **Rate limits and failures.** Responses are checked for `ok`; a failed background revalidation keeps the last good cached copy on screen. If there is no good copy at all, the section hides itself instead of rendering empty boxes.
+- **Optional token.** Set `GITHUB_TOKEN` in the Vercel project to raise the API rate limit from 60 to 5,000 requests an hour. It is read server-side only; the section works without it.
 
 ## Performance and motion
 
