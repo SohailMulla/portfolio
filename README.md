@@ -1,8 +1,14 @@
+<div align="center">
+  <img src="assets/portfolio-banner.png" alt="Portfolio" width="100%" />
+</div>
+
 # sohailmulla/portfolio
 
 Personal portfolio for **Sohail Mulla** — Next.js (App Router), TypeScript, and a real three.js scene in the hero.
 
 Live: https://sohailmulla-portfolio.vercel.app/
+
+![The portfolio hero: three.js icosahedron, SM monogram, gold on black](assets/portfolio-shot.png)
 
 ## Stack
 
