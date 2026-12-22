@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import GitHubLive from "@/components/GitHubLive";
 import HeroScene from "@/components/HeroScene";
 import { Parallax, Reveal } from "@/components/Motion";
 import {
@@ -13,6 +14,9 @@ import {
   ticker,
   type Project,
 } from "@/lib/content";
+
+/** The GitHub section refetches on its own; the page is rebuilt hourly. */
+export const revalidate = 3600;
 
 const QR_PATTERN = [
   "eeeee.e",
@@ -260,11 +264,13 @@ export default function Page() {
         </div>
       </section>
 
+      <GitHubLive />
+
       <section className="section about" id="about">
         <div className="about__blob" aria-hidden="true" />
         <Reveal className="sec__head">
           <p className="sec__label">
-            <i>03</i> About
+            <i>04</i> About
           </p>
         </Reveal>
 
@@ -321,7 +327,7 @@ export default function Page() {
       <section className="section split" id="experience">
         <Reveal className="sec__head">
           <p className="sec__label">
-            <i>04</i> Experience &amp; education
+            <i>05</i> Experience &amp; education
           </p>
           <h2 className="sec__title">
             Where I have <em>worked</em>
@@ -376,7 +382,7 @@ export default function Page() {
         <Parallax className="contact__glow" speed={0.12} />
         <Reveal className="sec__head">
           <p className="sec__label">
-            <i>05</i> Contact
+            <i>06</i> Contact
           </p>
         </Reveal>
         <Reveal as="h2" className="contact__title">
