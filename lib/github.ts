@@ -235,7 +235,7 @@ async function fetchRepos(): Promise<ApiRepo[]> {
   );
   if (!res.ok) throw new Error(`GitHub API responded ${res.status}`);
   const payload = (await res.json()) as ApiRepo[];
-  return payload.filter((repo) => !repo.fork && !repo.archived);
+  return payload.filter((repo) => !repo.fork);
 }
 
 function toRepo(repo: ApiRepo): Repo {
@@ -287,13 +287,15 @@ export async function getGitHubActivity(): Promise<GitHubActivity | null> {
   if (!contributionDays && !repos) return null;
 
   const own = repos ?? [];
-  // Totals count every public repo; the list leaves out the profile README repo,
-  // which is a self-description rather than work.
-  const listed = own.filter((repo) => repo.name.toLowerCase() !== USER.toLowerCase());
+  // Totals count every public repo, archived ones included, because that is what
+  // his profile shows. The list and the language split only look at active repos:
+  // archived coursework from 2022 says nothing about what he works in now.
+  const active = own.filter((repo) => !repo.archived);
+  const listed = active.filter((repo) => repo.name.toLowerCase() !== USER.toLowerCase());
   return {
     contributions: contributionDays ? buildContributions(contributionDays) : null,
     repos: listed.slice(0, 6).map(toRepo),
-    languages: buildLanguages(own),
+    languages: buildLanguages(active),
     totalStars: own.reduce((sum, repo) => sum + repo.stargazers_count, 0),
     publicRepos: own.length,
     fetchedAt: new Date().toISOString(),
