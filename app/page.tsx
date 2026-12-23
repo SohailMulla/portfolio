@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import DitherScenes from "@/components/DitherScenes";
 import GitHubLive from "@/components/GitHubLive";
 import HeroScene from "@/components/HeroScene";
 import { Parallax, Reveal } from "@/components/Motion";
@@ -209,6 +210,8 @@ export default function Page() {
           ))}
         </div>
       </section>
+
+      <DitherScenes />
 
       <section className="games" id="games">
         <div className="games__glow" aria-hidden="true" />

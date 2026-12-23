@@ -1120,3 +1120,97 @@ section[id]{ scroll-margin-top:5rem; }
  .gh__sync i{ animation:none; }
  .gh__grid .gh__cell:hover{ transform:none; }
 }
+
+/* ── dithered scene band ─────────────────────────────────────
+   Two procedural dither scenes, offset against each other and
+   drifting at different rates so the band reads as depth. */
+
+.dither{
+ position:relative;
+ padding:clamp(4rem,9vw,7.5rem) var(--pad) clamp(2.5rem,4.5vw,3.5rem);
+ border-top:1px solid var(--line-soft);
+ border-bottom:1px solid var(--line-soft);
+ background:
+  radial-gradient(ellipse 60% 50% at 50% 0%, rgba(240,179,74,.06), transparent 70%),
+  var(--bg);
+ overflow:hidden;
+ isolation:isolate;
+}
+
+.dither__inner{
+ max-width:var(--maxw);
+ margin:0 auto;
+ display:grid;
+ grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);
+ column-gap:clamp(.75rem,2.2vw,2rem);
+ align-items:start;
+}
+
+.dither__panel{
+ position:relative;
+ display:block;
+ border:1px solid rgba(240,179,74,.18);
+ background:#04050a;
+ overflow:hidden;
+ box-shadow:0 40px 90px -50px #000, 0 0 0 1px rgba(0,0,0,.6) inset;
+}
+.dither__panel canvas{
+ display:block;
+ width:100%;
+ height:auto;
+}
+.dither__panel::after{
+ content:"";
+ position:absolute; inset:0;
+ pointer-events:none;
+ background:linear-gradient(180deg, rgba(7,8,10,.18), transparent 35%, rgba(7,8,10,.28));
+}
+.dither__panel--a{ margin-top:clamp(-4rem,-3.2vw,-1.5rem); z-index:2; }
+.dither__panel--b{ margin-top:clamp(2.5rem,7vw,6rem); margin-left:clamp(-3.5rem,-3vw,-1rem); z-index:1; }
+
+.dither__foot{
+ max-width:var(--maxw);
+ margin:clamp(1.5rem,3vw,2.25rem) auto 0;
+ display:flex;
+ flex-wrap:wrap;
+ align-items:baseline;
+ gap:.4rem 1.1rem;
+}
+.dither__cap{
+ margin:0;
+ font-family:var(--mono);
+ font-size:.74rem;
+ letter-spacing:.2em;
+ text-transform:uppercase;
+ color:var(--ink);
+}
+.dither__cap b{ color:var(--gold); font-weight:500; margin-right:.45rem; }
+.dither__note{
+ margin:0;
+ font-family:var(--mono);
+ font-size:.7rem;
+ letter-spacing:.06em;
+ color:var(--muted);
+}
+.dither__sr{
+ position:absolute; width:1px; height:1px;
+ margin:-1px; padding:0; border:0;
+ overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap;
+}
+
+@media (max-width:900px){
+ .dither{ padding-left:var(--pad); padding-right:var(--pad); }
+ .dither__inner{ grid-template-columns:1fr; row-gap:1rem; }
+ .dither__panel--a{ margin-top:0; }
+ .dither__panel--b{ margin-top:0; width:88%; margin-left:auto; }
+ .dither__foot{ margin-top:1.6rem; }
+}
+
+@media (max-width:640px){
+ .dither__panel--b{ width:92%; }
+ .dither__note{ font-size:.66rem; }
+}
+
+@media (prefers-reduced-motion:reduce){
+ .dither__panel{ transition:none; }
+}
